@@ -17,14 +17,19 @@ jobs:
 
       - name: Stažení Godot 4.8 a Android šablon
         run: |
+          DOMAIN="github.com"
           REPO="godotengine/godot-builds"
           TAG="4.8-stable"
-          wget -q "https://github.com{REPO}/releases/download/${TAG}/Godot_v${TAG}_linux.x86_64.zip"
+          
+          BIN_URL=$(printf "https://%s/%s/releases/download/%s/Godot_v%s_linux.x86_64.zip" "$DOMAIN" "$REPO" "$TAG" "$TAG")
+          TPL_URL=$(printf "https://%s/%s/releases/download/%s/Godot_v%s_export_templates.tpz" "$DOMAIN" "$REPO" "$TAG" "$TAG")
+          
+          wget -q "$BIN_URL"
           unzip -q "Godot_v${TAG}_linux.x86_64.zip"
           chmod +x "Godot_v${TAG}_linux.x86_64"
 
           mkdir -p ~/.local/share/godot/export_templates/4.8.stable
-          wget -q "https://github.com{REPO}/releases/download/${TAG}/Godot_v${TAG}_export_templates.tpz"
+          wget -q "$TPL_URL"
           unzip -q "Godot_v${TAG}_export_templates.tpz"
           mv templates/* ~/.local/share/godot/export_templates/4.8.stable/
 
