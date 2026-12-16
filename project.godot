@@ -39,3 +39,4 @@ pointing/emulate_touch_from_mouse=true
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
 environment/defaults/default_clear_color=Color(0.33707377, 0.33707383, 0.33707374, 1)
+textures/vram_compression/import_etc2_astc=true
