@@ -1,0 +1,44 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  export-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stažení repozitáře
+        uses: actions/checkout@v4
+
+      - name: Nastavení Javy a Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Stažení Godot 4.8 a Android šablon
+        run: |
+          wget -q https://github.com
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+          mkdir -p ~/.local/share/godot/export_templates/4.8.stable
+          wget -q https://github.com
+          unzip -q Godot_v4.8-stable_export_templates.tpz
+          mv templates/* ~/.local/share/godot/export_templates/4.8.stable/
+
+      - name: Vygenerování debug keystore
+        run: |
+          mkdir -p ~/.android
+          keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Export APK
+        run: |
+          mkdir -p build
+          ./Godot_v4.8-stable_linux.x86_64 --headless --editor --quit || true
+          ./Godot_v4.8-stable_linux.x86_64 --headless --export-debug "Android" build/PiRSquared.apk
+
+      - name: Nahrání hotového APK jako Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PiRSquared-APK
+          path: build/PiRSquared.apk
