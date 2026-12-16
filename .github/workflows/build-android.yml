@@ -13,18 +13,19 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Nastavení Javy a Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Stažení Godot 4.8 a Android šablon
         run: |
-          BASE_URL="https://github.com"
-          wget -q "${BASE_URL}/Godot_v4.8-stable_linux.x86_64.zip"
-          unzip -q Godot_v4.8-stable_linux.x86_64.zip
-          chmod +x Godot_v4.8-stable_linux.x86_64
+          REPO="godotengine/godot-builds"
+          TAG="4.8-stable"
+          wget -q "https://github.com{REPO}/releases/download/${TAG}/Godot_v${TAG}_linux.x86_64.zip"
+          unzip -q "Godot_v${TAG}_linux.x86_64.zip"
+          chmod +x "Godot_v${TAG}_linux.x86_64"
 
           mkdir -p ~/.local/share/godot/export_templates/4.8.stable
-          wget -q "${BASE_URL}/Godot_v4.8-stable_export_templates.tpz"
-          unzip -q Godot_v4.8-stable_export_templates.tpz
+          wget -q "https://github.com{REPO}/releases/download/${TAG}/Godot_v${TAG}_export_templates.tpz"
+          unzip -q "Godot_v${TAG}_export_templates.tpz"
           mv templates/* ~/.local/share/godot/export_templates/4.8.stable/
 
       - name: Vygenerování debug keystore
