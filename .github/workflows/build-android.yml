@@ -17,12 +17,13 @@ jobs:
 
       - name: Stažení Godot 4.8 a Android šablon
         run: |
-          wget -q https://github.com
+          BASE_URL="https://github.com"
+          wget -q "${BASE_URL}/Godot_v4.8-stable_linux.x86_64.zip"
           unzip -q Godot_v4.8-stable_linux.x86_64.zip
           chmod +x Godot_v4.8-stable_linux.x86_64
 
           mkdir -p ~/.local/share/godot/export_templates/4.8.stable
-          wget -q https://github.com
+          wget -q "${BASE_URL}/Godot_v4.8-stable_export_templates.tpz"
           unzip -q Godot_v4.8-stable_export_templates.tpz
           mv templates/* ~/.local/share/godot/export_templates/4.8.stable/
 
