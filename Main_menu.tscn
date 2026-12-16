@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://ykx4ilapitga"]
+
+[ext_resource type="Script" uid="uid://bflujem3lvkfy" path="res://main_menu.gd" id="1_b07fi"]
+[ext_resource type="PackedScene" uid="uid://cemq5u1deiobw" path="res://Kolo.tscn" id="2_x2ps0"]
+[ext_resource type="StyleBox" uid="uid://o4i7knjn16m2" path="res://BtnStyle1.tres" id="2_x6lt7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_x6lt7"]
+font_size = 70
+font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+outline_size = 6
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0, 6)
+
+[node name="MainMenu" type="Control" unique_id=1265486780]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b07fi")
+
+[node name="Kolo" parent="." unique_id=519081389 instance=ExtResource("2_x2ps0")]
+position = Vector2(270, 250)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=161204067]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -163.5
+offset_top = -88.5
+offset_right = 163.5
+offset_bottom = 88.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=33228528]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "PI-R SQUARED"
+label_settings = SubResource("LabelSettings_x6lt7")
+horizontal_alignment = 1
+
+[node name="BtnHrat" type="Button" parent="VBoxContainer" unique_id=451285499]
+custom_minimum_size = Vector2(220, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("2_x6lt7")
+theme_override_styles/pressed = ExtResource("2_x6lt7")
+theme_override_styles/hover = ExtResource("2_x6lt7")
+theme_override_styles/disabled = ExtResource("2_x6lt7")
+theme_override_styles/focus = ExtResource("2_x6lt7")
+text = "HRÁT"

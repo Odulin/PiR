@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://5grytuad1tgq"]
+
+[ext_resource type="Script" uid="uid://70ar7odfl47b" path="res://nepritel.gd" id="1_typhb"]
+
+[node name="Nepritel" type="Node2D" unique_id=1316579740]
+script = ExtResource("1_typhb")

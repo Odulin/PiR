@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://boedtrbwkwcf6"]
+
+[ext_resource type="Script" uid="uid://ba3p47p1yy2gx" path="res://hrac.gd" id="1_d4c61"]
+
+[node name="Hrac" type="Node2D" unique_id=568463046]
+script = ExtResource("1_d4c61")

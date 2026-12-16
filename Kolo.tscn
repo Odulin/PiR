@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cemq5u1deiobw"]
+
+[ext_resource type="Script" uid="uid://cg67cby23anki" path="res://kolo.gd" id="1_81bg7"]
+
+[node name="Kolo" type="Node2D" unique_id=519081389]
+script = ExtResource("1_81bg7")
