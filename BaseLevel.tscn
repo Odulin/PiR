@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cviq0al8cwjse"]
+
+[ext_resource type="Script" uid="uid://cwccs8ckrb1ap" path="res://level.gd" id="1_tv3th"]
+[ext_resource type="Script" uid="uid://bqnx5d24p3e2t" path="res://steampunk_pozadi.gd" id="2_ufkdr"]
+[ext_resource type="PackedScene" uid="uid://boedtrbwkwcf6" path="res://Hrac.tscn" id="3_now27"]
+[ext_resource type="StyleBox" uid="uid://o4i7knjn16m2" path="res://BtnStyle1.tres" id="4_clh6v"]
+[ext_resource type="StyleBox" uid="uid://b0fvq1ap6tk6s" path="res://BtnStyle2.tres" id="5_in127"]
+[ext_resource type="PackedScene" uid="uid://ckm2w3ecqg7rl" path="res://HvezdyBox.tscn" id="6_e5w5x"]
+
+[node name="Level" type="Node2D" unique_id=152986091]
+script = ExtResource("1_tv3th")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=330665490]
+scroll_scale = Vector2(0.35, 0.35)
+
+[node name="SteampunkPozadi" type="Node2D" parent="Parallax2D" unique_id=655152024]
+script = ExtResource("2_ufkdr")
+
+[node name="Kola" type="Node2D" parent="." unique_id=1483047152]
+
+[node name="Hrac" parent="." unique_id=568463046 node_paths=PackedStringArray("kola_kontejner") instance=ExtResource("3_now27")]
+kola_kontejner = NodePath("../Kola")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=172258538]
+
+[node name="VzorecLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=497977890]
+offset_left = 120.0
+offset_top = 40.0
+offset_right = 420.0
+offset_bottom = 100.0
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+fit_content = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1855777598]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="BtnZpomalit" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=534975956]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = ExtResource("4_clh6v")
+theme_override_styles/pressed = ExtResource("5_in127")
+theme_override_styles/hover = ExtResource("4_clh6v")
+theme_override_styles/disabled = ExtResource("4_clh6v")
+theme_override_styles/focus = ExtResource("4_clh6v")
+text = "<<<"
+
+[node name="BtnZrychlit" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=976987168]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = ExtResource("4_clh6v")
+theme_override_styles/pressed = ExtResource("5_in127")
+theme_override_styles/hover = ExtResource("4_clh6v")
+theme_override_styles/disabled = ExtResource("4_clh6v")
+theme_override_styles/focus = ExtResource("4_clh6v")
+text = ">>>"
+
+[node name="CasLabel" type="Label" parent="CanvasLayer" unique_id=1907836379]
+offset_left = 170.0
+offset_top = 95.0
+offset_right = 370.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="PanelVyhra" type="PanelContainer" parent="CanvasLayer" unique_id=1048939067]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -170.0
+offset_right = 190.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelVyhra" unique_id=502090474]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="VysledekCasLabel" type="Label" parent="CanvasLayer/PanelVyhra/VBoxContainer" unique_id=506082814]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="BtnZnovu" type="Button" parent="CanvasLayer/PanelVyhra/VBoxContainer" unique_id=2030238448]
+custom_minimum_size = Vector2(220, 65)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("4_clh6v")
+theme_override_styles/pressed = ExtResource("5_in127")
+theme_override_styles/hover = ExtResource("4_clh6v")
+theme_override_styles/disabled = ExtResource("4_clh6v")
+theme_override_styles/focus = ExtResource("4_clh6v")
+text = "ZNOVU"
+
+[node name="BtnDalsi" type="Button" parent="CanvasLayer/PanelVyhra/VBoxContainer" unique_id=1201766191]
+custom_minimum_size = Vector2(220, 65)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("4_clh6v")
+theme_override_styles/pressed = ExtResource("5_in127")
+theme_override_styles/hover = ExtResource("4_clh6v")
+theme_override_styles/disabled = ExtResource("4_clh6v")
+theme_override_styles/focus = ExtResource("4_clh6v")
+text = "DALSI LEVEL"
+
+[node name="HvezdyBox" parent="CanvasLayer/PanelVyhra/VBoxContainer" unique_id=1564665416 instance=ExtResource("6_e5w5x")]
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+mouse_filter = 2
+velikost_hvezdy = 48.0
+rozestup = 12.0
+
+[node name="BtnMenu" type="Button" parent="CanvasLayer" unique_id=97996343]
+custom_minimum_size = Vector2(80, 80)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -90.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 90.0
+grow_horizontal = 0
+theme_override_styles/normal = ExtResource("4_clh6v")
+theme_override_styles/pressed = ExtResource("5_in127")
+theme_override_styles/hover = ExtResource("4_clh6v")
+theme_override_styles/disabled = ExtResource("4_clh6v")
+theme_override_styles/focus = ExtResource("4_clh6v")
+text = "MENU"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=525171304]
+position = Vector2(250, 450)

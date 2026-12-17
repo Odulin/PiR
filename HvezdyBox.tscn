@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ckm2w3ecqg7rl"]
+
+[ext_resource type="Script" uid="uid://rroymgn0gha7" path="res://hvezdy_box.gd" id="1_3bsxx"]
+
+[node name="Control" type="Control" unique_id=1564665416]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_3bsxx")

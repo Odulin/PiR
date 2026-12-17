@@ -1,96 +1,47 @@
-[gd_scene format=3 uid="uid://cgin1ulpwb2s2"]
+[gd_scene format=3 uid="uid://cdrrpj7io6egp"]
 
-[ext_resource type="Script" uid="uid://cwccs8ckrb1ap" path="res://level.gd" id="1_dn5ey"]
+[ext_resource type="PackedScene" uid="uid://cviq0al8cwjse" path="res://BaseLevel.tscn" id="1_kyxg0"]
 [ext_resource type="PackedScene" uid="uid://cemq5u1deiobw" path="res://Kolo.tscn" id="2_lmyl5"]
-[ext_resource type="PackedScene" uid="uid://boedtrbwkwcf6" path="res://Hrac.tscn" id="3_mlbie"]
-[ext_resource type="StyleBox" uid="uid://o4i7knjn16m2" path="res://BtnStyle1.tres" id="4_lmyl5"]
 [ext_resource type="PackedScene" uid="uid://5grytuad1tgq" path="res://Nepritel.tscn" id="4_s3sxq"]
 [ext_resource type="PackedScene" uid="uid://2h0ukh8woi0e" path="res://Symbol.tscn" id="5_5py54"]
 
-[node name="Level" type="Node2D" unique_id=152986091]
-script = ExtResource("1_dn5ey")
+[node name="Level" unique_id=152986091 instance=ExtResource("1_kyxg0")]
 dalsi_level = "uid://drv0aii4ijacq"
 
-[node name="Kola" type="Node2D" parent="." unique_id=1483047152]
-
-[node name="Kolo2" parent="Kola" unique_id=519081389 instance=ExtResource("2_lmyl5")]
+[node name="Kolo2" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="0" unique_id=519081389 instance=ExtResource("2_lmyl5")]
 position = Vector2(250, 550)
 rychlost_otaceni = -1.5
 barva_kovu = Color(0, 0, 0, 1)
 
-[node name="Kolo1" parent="Kola" unique_id=1201001823 instance=ExtResource("2_lmyl5")]
+[node name="Kolo1" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="1" unique_id=1386550369 instance=ExtResource("2_lmyl5")]
 position = Vector2(250, 350)
 barva_kovu = Color(0, 0, 0, 1)
 
-[node name="Hrac" parent="." unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo", "kola_kontejner") instance=ExtResource("3_mlbie")]
+[node name="Hrac" parent="." index="2" unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo")]
 aktualni_kolo = NodePath("../Kola/Kolo1")
-kola_kontejner = NodePath("../Kola")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=172258538]
-
-[node name="VzorecLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=497977890]
-offset_left = 120.0
-offset_top = 40.0
-offset_right = 420.0
-offset_bottom = 100.0
-theme_override_font_sizes/normal_font_size = 36
-bbcode_enabled = true
-fit_content = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1855777598]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -110.0
-offset_bottom = -10.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 100
-alignment = 1
-
-[node name="BtnZpomalit" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=534975956]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-theme_override_styles/normal = ExtResource("4_lmyl5")
-theme_override_styles/pressed = ExtResource("4_lmyl5")
-theme_override_styles/hover = ExtResource("4_lmyl5")
-theme_override_styles/disabled = ExtResource("4_lmyl5")
-theme_override_styles/focus = ExtResource("4_lmyl5")
-text = "ZPOMALIT"
-
-[node name="BtnZrychlit" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=976987168]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-theme_override_styles/normal = ExtResource("4_lmyl5")
-theme_override_styles/pressed = ExtResource("4_lmyl5")
-theme_override_styles/hover = ExtResource("4_lmyl5")
-theme_override_styles/disabled = ExtResource("4_lmyl5")
-theme_override_styles/focus = ExtResource("4_lmyl5")
-text = "ZRYCHLIT"
-
-[node name="Nepritel" parent="." unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_s3sxq")]
+[node name="Nepritel" parent="." index="4" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_s3sxq")]
 aktualni_kolo = NodePath("../Kola/Kolo2")
 startovni_uhel_stupne = 180.0
 rychlost_nasobic = 1.0
 
-[node name="Symbol" parent="." unique_id=19304067 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("5_5py54")]
+[node name="Symbol" parent="." index="5" unique_id=19304067 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("5_5py54")]
 position = Vector2(250, 250)
-aktualni_kolo = NodePath("../Kola/Kolo1")
-uhel_na_kole_stupne = 270.0
-
-[node name="Symbol2" parent="." unique_id=1523912428 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("5_5py54")]
-position = Vector2(350, 550)
-poradi = 2
-znak = "r"
-aktualni_kolo = NodePath("../Kola/Kolo2")
-
-[node name="Symbol3" parent="." unique_id=1353754679 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("5_5py54")]
-position = Vector2(250, 450)
-poradi = 3
 znak = "2"
 aktualni_kolo = NodePath("../Kola/Kolo1")
-uhel_na_kole_stupne = 90.0
+uhel_na_kole_stupne = 270.0
+pocet_otacek = 0.0
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=525171304]
+[node name="Symbol2" parent="." index="6" unique_id=1372715413 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("5_5py54")]
+position = Vector2(350, 550)
+poradi = 2
+aktualni_kolo = NodePath("../Kola/Kolo2")
+pocet_otacek = 0.0
+
+[node name="Symbol3" parent="." index="7" unique_id=108817554 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("5_5py54")]
 position = Vector2(250, 450)
+poradi = 3
+znak = "r"
+aktualni_kolo = NodePath("../Kola/Kolo1")
+uhel_na_kole_stupne = 90.0
+pocet_otacek = 0.0

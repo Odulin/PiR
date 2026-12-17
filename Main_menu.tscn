@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bflujem3lvkfy" path="res://main_menu.gd" id="1_b07fi"]
 [ext_resource type="PackedScene" uid="uid://cemq5u1deiobw" path="res://Kolo.tscn" id="2_x2ps0"]
 [ext_resource type="StyleBox" uid="uid://o4i7knjn16m2" path="res://BtnStyle1.tres" id="2_x6lt7"]
+[ext_resource type="StyleBox" uid="uid://b0fvq1ap6tk6s" path="res://BtnStyle2.tres" id="4_rlxw3"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_x6lt7"]
 font_size = 70
@@ -26,19 +27,12 @@ position = Vector2(270, 250)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=161204067]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -163.5
-offset_top = -88.5
-offset_right = 163.5
-offset_bottom = 88.5
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 420.0
+offset_bottom = 646.0
 grow_horizontal = 2
-grow_vertical = 2
 theme_override_constants/separation = 40
-alignment = 1
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=33228528]
 layout_mode = 2
@@ -47,13 +41,39 @@ text = "PI-R SQUARED"
 label_settings = SubResource("LabelSettings_x6lt7")
 horizontal_alignment = 1
 
-[node name="BtnHrat" type="Button" parent="VBoxContainer" unique_id=451285499]
-custom_minimum_size = Vector2(220, 70)
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1583231006]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BtnPredchoziKap" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=955223864]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
 theme_override_styles/normal = ExtResource("2_x6lt7")
-theme_override_styles/pressed = ExtResource("2_x6lt7")
+theme_override_styles/pressed = ExtResource("4_rlxw3")
 theme_override_styles/hover = ExtResource("2_x6lt7")
 theme_override_styles/disabled = ExtResource("2_x6lt7")
 theme_override_styles/focus = ExtResource("2_x6lt7")
-text = "HRÁT"
+text = "<"
+
+[node name="KapitolaLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1545613206]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Kapitola 1: 2πr"
+
+[node name="BtnDalsiKap" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=2016606450]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("2_x6lt7")
+theme_override_styles/pressed = ExtResource("4_rlxw3")
+theme_override_styles/hover = ExtResource("2_x6lt7")
+theme_override_styles/disabled = ExtResource("2_x6lt7")
+theme_override_styles/focus = ExtResource("2_x6lt7")
+text = ">"
+
+[node name="LevelyGrid" type="GridContainer" parent="VBoxContainer" unique_id=1841729557]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+columns = 5
