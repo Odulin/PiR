@@ -15,13 +15,16 @@ run/main_scene="uid://ykx4ilapitga"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameData="*uid://dhyt3q36rkhbv"
+AudioManager="*uid://doush6lwcrf8p"
+
 [display]
 
 window/size/viewport_width=540
 window/size/viewport_height=960
 window/stretch/mode="canvas_items"
-window/handheld/orientation=1
-window/stretch/aspect="keep_width"
 
 [gui]
 
@@ -41,4 +44,3 @@ pointing/emulate_touch_from_mouse=true
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
 environment/defaults/default_clear_color=Color(0.33707377, 0.33707383, 0.33707374, 1)
-textures/vram_compression/import_etc2_astc=true
