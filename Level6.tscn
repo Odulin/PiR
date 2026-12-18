@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://2h0ukh8woi0e" path="res://Symbol.tscn" id="4_fwc4w"]
 
 [node name="Level" unique_id=152986091 instance=ExtResource("1_h71c6")]
+dalsi_level = "uid://bg21dyuwpkq0"
 cas_3_hvezdy = 15.0
 cas_2_hvezdy = 20.0
 
