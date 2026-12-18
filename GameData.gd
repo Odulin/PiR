@@ -8,6 +8,9 @@ var kapitoly := [
 			"res://Level1.tscn",
 			"res://Level2.tscn",
 			"res://Level3.tscn",
+			"res://Level4.tscn",
+			"res://Level5.tscn",
+			"res://Level6.tscn",
 		]
 	},
 	{
