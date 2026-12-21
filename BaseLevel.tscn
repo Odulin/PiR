@@ -19,9 +19,12 @@ script = ExtResource("2_ufkdr")
 [node name="Kola" type="Node2D" parent="." unique_id=1483047152]
 
 [node name="Hrac" parent="." unique_id=568463046 node_paths=PackedStringArray("kola_kontejner") instance=ExtResource("3_now27")]
+z_index = 10
 kola_kontejner = NodePath("../Kola")
+tolerance_otacky = 0.9
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=172258538]
+layer = 10
 
 [node name="VzorecLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=497977890]
 offset_left = 120.0
@@ -45,7 +48,7 @@ theme_override_constants/separation = 100
 alignment = 1
 
 [node name="BtnZpomalit" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=534975956]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(200, 150)
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = ExtResource("4_clh6v")
@@ -56,7 +59,7 @@ theme_override_styles/focus = ExtResource("4_clh6v")
 text = "<<<"
 
 [node name="BtnZrychlit" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=976987168]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(200, 150)
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = ExtResource("4_clh6v")

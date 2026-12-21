@@ -26,7 +26,13 @@ func zmen_kapitolu(smer: int) -> void:
 func vykresli_kapitolu() -> void:
 	var data_kapitoly: Dictionary = GameData.kapitoly[aktualni_kapitola]
 	if kapitola_label != null:
-		kapitola_label.text = data_kapitoly["nazev"]
+		var nazev: String = data_kapitoly["nazev"]
+		if aktualni_kapitola > 0:
+			var potrebne: int = data_kapitoly.get("potrebne_hvezdy", 0)
+			var nasbirane: int = GameData.ziskej_hvezdy_v_kapitole(aktualni_kapitola - 1)
+			if nasbirane < potrebne:
+				nazev += "\n(%d / %d hvězd)" % [nasbirane, potrebne]
+		kapitola_label.text = nazev
 		
 	if levely_grid == null:
 		return

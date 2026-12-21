@@ -28,6 +28,7 @@ var sebrano: bool = false
 var postup_otacky: float = 0.0
 var zare_uzel: Node2D
 var cas_pulzu: float = 0.0
+var pocatecni_uhel: float = -PI / 2.0
 
 func _ready() -> void:
 	if has_node("TextLabel"):
@@ -74,11 +75,11 @@ func aktualizuj_pozici() -> void:
 		var celkovy_uhel: float = aktualni_kolo.rotation + deg_to_rad(uhel_na_kole_stupne)
 		global_position = aktualni_kolo.global_position + Vector2.RIGHT.rotated(celkovy_uhel) * aktualni_kolo.polomer
 
-func nastav_postup(novy_postup: float) -> void:
+func nastav_postup(novy_postup: float, startovni_uhel: float = -PI / 2.0) -> void:
 	var orezany := clampf(novy_postup, 0.0, 1.0)
-	# Překreslíme POUZE tehdy, pokud se průběh nabíjení reálně změnil
-	if not is_equal_approx(postup_otacky, orezany):
+	if not is_equal_approx(postup_otacky, orezany) or not is_equal_approx(pocatecni_uhel, startovni_uhel):
 		postup_otacky = orezany
+		pocatecni_uhel = startovni_uhel
 		queue_redraw()
 
 func _draw() -> void:
@@ -86,11 +87,13 @@ func _draw() -> void:
 		return
 		
 	if ve_stredu:
-		# Statický podklad prstence a případný oblouk postupu (bez pulzující záře, tu řeší zare_uzel)
 		draw_arc(Vector2.ZERO, 25.0, 0, TAU, 32, Color(0.1, 0.1, 0.1, 0.75), 4.0)
 		if postup_otacky > 0.0:
-			var koncovy_uhel: float = -PI / 2.0 + (postup_otacky * TAU)
-			draw_arc(Vector2.ZERO, 25.0, -PI / 2.0, koncovy_uhel, 32, Color.SPRING_GREEN, 5.0)
+			# Oblouk teď začíná přesně tam, kde hráč na kolo nastoupil, a běží ve směru otáčení kola
+			var smer := 1.0 if (aktualni_kolo == null or aktualni_kolo.rychlost_otaceni >= 0.0) else -1.0
+			var koncovy_uhel: float = pocatecni_uhel + (postup_otacky * TAU * smer)
+			draw_arc(Vector2.ZERO, 25.0, pocatecni_uhel, koncovy_uhel, 32, Color.SPRING_GREEN, 5.0)
+
 	else:
 		# Statický obvodový kruh a obrys (vykreslí se jen jednou při startu)
 		draw_circle(Vector2.ZERO, 17.0, Color(0.08, 0.06, 0.05, 0.85))

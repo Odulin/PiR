@@ -15,22 +15,48 @@ var sebrano_pocet: int = 0
 var hrac_mrtvy: bool = false
 var level_dokoncen: bool = false
 var uplynuly_cas: float = 0.0
+var btn_zpomalit: BaseButton
+var btn_zrychlit: BaseButton
 
 func _ready() -> void:
 	if panel_vyhra != null:
 		panel_vyhra.visible = false
 		
-	var btn_zpomalit := find_child("BtnZpomalit") as BaseButton
-	var btn_zrychlit := find_child("BtnZrychlit") as BaseButton
+	btn_zpomalit = find_child("BtnZpomalit") as BaseButton
+	btn_zrychlit = find_child("BtnZrychlit") as BaseButton
+	
+	if btn_zpomalit != null:
+		btn_zpomalit.button_down.connect(_aktualizuj_rychlost)
+		btn_zpomalit.button_up.connect(_aktualizuj_rychlost)
+	if btn_zrychlit != null:
+		btn_zrychlit.button_down.connect(_aktualizuj_rychlost)
+		btn_zrychlit.button_up.connect(_aktualizuj_rychlost)
+		
 	var btn_znovu := find_child("BtnZnovu") as BaseButton
 	var btn_dalsi := find_child("BtnDalsi") as BaseButton
 	
-	if btn_zpomalit != null:
-		btn_zpomalit.button_down.connect(func(): hrac.modifikator_rychlosti = 0.25)
-		btn_zpomalit.button_up.connect(func(): hrac.modifikator_rychlosti = 1.0)
-	if btn_zrychlit != null:
-		btn_zrychlit.button_down.connect(func(): hrac.modifikator_rychlosti = 2.2)
-		btn_zrychlit.button_up.connect(func(): hrac.modifikator_rychlosti = 1.0)
+	# Spolehlivé přepínání rychlosti i při rychlém přehmátnutí mezi tlačítky
+	if btn_zpomalit != null and btn_zrychlit != null:
+		var aktualizuj_rychlost := func() -> void:
+			if btn_zpomalit.button_pressed and not btn_zrychlit.button_pressed:
+				hrac.modifikator_rychlosti = 0.25
+			elif btn_zrychlit.button_pressed and not btn_zpomalit.button_pressed:
+				hrac.modifikator_rychlosti = 2.2
+			else:
+				hrac.modifikator_rychlosti = 1.0
+				
+		btn_zpomalit.button_down.connect(aktualizuj_rychlost)
+		btn_zpomalit.button_up.connect(aktualizuj_rychlost)
+		btn_zrychlit.button_down.connect(aktualizuj_rychlost)
+		btn_zrychlit.button_up.connect(aktualizuj_rychlost)
+	else:
+		if btn_zpomalit != null:
+			btn_zpomalit.button_down.connect(func(): hrac.modifikator_rychlosti = 0.25)
+			btn_zpomalit.button_up.connect(func(): hrac.modifikator_rychlosti = 1.0)
+		if btn_zrychlit != null:
+			btn_zrychlit.button_down.connect(func(): hrac.modifikator_rychlosti = 2.2)
+			btn_zrychlit.button_up.connect(func(): hrac.modifikator_rychlosti = 1.0)
+			
 	if btn_znovu != null:
 		btn_znovu.pressed.connect(func(): get_tree().reload_current_scene())
 	if btn_dalsi != null:
@@ -55,6 +81,22 @@ func _ready() -> void:
 	
 	aktualizuj_text_vzorce()
 
+func _aktualizuj_rychlost() -> void:
+	if hrac == null:
+		return
+		
+	var zpomaluje := (btn_zpomalit != null and btn_zpomalit.button_pressed) \
+		or Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A)
+	var zrychluje := (btn_zrychlit != null and btn_zrychlit.button_pressed) \
+		or Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D)
+		
+	if zpomaluje and not zrychluje:
+		hrac.modifikator_rychlosti = 0.25
+	elif zrychluje and not zpomaluje:
+		hrac.modifikator_rychlosti = 2.2
+	else:
+		hrac.modifikator_rychlosti = 1.0
+
 func _process(delta: float) -> void:
 	if not hrac_mrtvy and not level_dokoncen:
 		uplynuly_cas += delta
@@ -64,8 +106,17 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if hrac_mrtvy or level_dokoncen:
 		return
+		
+	# Dotyk na mobilu
 	if event is InputEventScreenTouch and event.pressed:
 		hrac.zkus_preskocit()
+		
+	# Ovládání na klávesnici při testování na PC
+	elif event is InputEventKey and not event.echo:
+		if event.pressed and (event.keycode == KEY_SPACE or event.keycode == KEY_UP or event.keycode == KEY_W):
+			hrac.zkus_preskocit()
+		elif event.keycode in [KEY_LEFT, KEY_A, KEY_RIGHT, KEY_D]:
+			_aktualizuj_rychlost()
 
 func _on_hrac_kolo_zmeneno(nove_kolo: Node2D) -> void:
 	if kamera != null and nove_kolo != null:

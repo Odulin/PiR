@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://0xe13cv5qkae"]
+
+[ext_resource type="Script" uid="uid://cwakht6hff71a" path="res://pocasi_efekt.gd" id="1_5dk6u"]
+
+[node name="PocasiEfekt" type="CanvasLayer" unique_id=1171232689]
+layer = 5
+script = ExtResource("1_5dk6u")

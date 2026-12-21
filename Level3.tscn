@@ -6,8 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://2h0ukh8woi0e" path="res://Symbol.tscn" id="4_qlmxs"]
 
 [node name="Level" unique_id=152986091 instance=ExtResource("1_eywy2")]
-dalsi_level = "uid://dkjpvdc3jh4tu"
-cas_3_hvezdy = 17.0
 
 [node name="Kolo" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="0" unique_id=519081389 instance=ExtResource("2_84iim")]
 position = Vector2(150, 400)
@@ -26,7 +24,9 @@ position = Vector2(250, 575)
 barva_kovu = Color(0, 0, 0, 1)
 
 [node name="Hrac" parent="." index="2" unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo")]
+position = Vector2(350, 225)
 aktualni_kolo = NodePath("../Kola/Kolo3")
+tolerance_otacky = 0.9
 
 [node name="Nepritel" parent="." index="5" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_xcs05")]
 aktualni_kolo = NodePath("../Kola/Kolo")

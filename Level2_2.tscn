@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bhupf6mtt0kwv"]
+
+[ext_resource type="PackedScene" uid="uid://cviq0al8cwjse" path="res://BaseLevel.tscn" id="1_rq7vo"]
+[ext_resource type="PackedScene" uid="uid://cemq5u1deiobw" path="res://Kolo.tscn" id="2_t74rk"]
+[ext_resource type="PackedScene" uid="uid://5grytuad1tgq" path="res://Nepritel.tscn" id="3_lqe7d"]
+[ext_resource type="PackedScene" uid="uid://2h0ukh8woi0e" path="res://Symbol.tscn" id="4_iinpg"]
+[ext_resource type="PackedScene" uid="uid://0xe13cv5qkae" path="res://PocasiEfekt.tscn" id="5_23gre"]
+
+[node name="Level" unique_id=152986091 instance=ExtResource("1_rq7vo")]
+cas_3_hvezdy = 10.0
+cas_2_hvezdy = 15.0
+
+[node name="SteampunkPozadi" parent="Parallax2D" parent_id_path=PackedInt32Array(330665490) index="0" unique_id=655152024]
+barva_pozadi = Color(0.8980392, 0.78431374, 0.32156864, 1)
+barva_plechu_okraj = Color(0.64705884, 0.5568628, 0.17254902, 1)
+barva_nytu = Color(0.5372549, 0.45882353, 0.13333334, 1)
+
+[node name="Kolo1" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="0" unique_id=519081389 instance=ExtResource("2_t74rk")]
+position = Vector2(250, 350)
+polomer = 200.0
+barva_kovu = Color(0.5354646, 0.3391599, 0.50325584, 1)
+
+[node name="Kolo2" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="1" unique_id=1683544549 instance=ExtResource("2_t74rk")]
+position = Vector2(250, 625)
+polomer = 75.0
+barva_kovu = Color(0.5354646, 0.3391599, 0.50325584, 1)
+
+[node name="Kolo3" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="2" unique_id=811031576 instance=ExtResource("2_t74rk")]
+position = Vector2(-25, 350)
+polomer = 75.0
+barva_kovu = Color(0.5354646, 0.3391599, 0.50325584, 1)
+
+[node name="Kolo4" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="3" unique_id=1958892377 instance=ExtResource("2_t74rk")]
+position = Vector2(250, 75)
+polomer = 75.0
+barva_kovu = Color(0.5354646, 0.3391599, 0.50325584, 1)
+
+[node name="Kolo5" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="4" unique_id=1872605158 instance=ExtResource("2_t74rk")]
+position = Vector2(525, 350)
+polomer = 75.0
+barva_kovu = Color(0.5354646, 0.3391599, 0.50325584, 1)
+
+[node name="Hrac" parent="." index="2" unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo")]
+position = Vector2(450, 350)
+aktualni_kolo = NodePath("../Kola/Kolo1")
+
+[node name="Nepritel" parent="." index="5" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_lqe7d")]
+position = Vector2(0, 3)
+aktualni_kolo = NodePath("../Kola/Kolo4")
+startovni_uhel_stupne = 60.0
+rychlost_nasobic = 1.5
+polomer = 20.0
+
+[node name="Nepritel2" parent="." index="6" unique_id=842827183 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_lqe7d")]
+position = Vector2(0, 3)
+aktualni_kolo = NodePath("../Kola/Kolo2")
+startovni_uhel_stupne = 60.0
+rychlost_nasobic = 1.5
+polomer = 20.0
+
+[node name="Nepritel3" parent="." index="7" unique_id=1853653880 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_lqe7d")]
+position = Vector2(0, 3)
+aktualni_kolo = NodePath("../Kola/Kolo3")
+startovni_uhel_stupne = 60.0
+rychlost_nasobic = 1.5
+polomer = 20.0
+
+[node name="Nepritel4" parent="." index="8" unique_id=1832488099 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_lqe7d")]
+position = Vector2(0, 3)
+aktualni_kolo = NodePath("../Kola/Kolo5")
+startovni_uhel_stupne = 60.0
+rychlost_nasobic = 1.5
+polomer = 20.0
+
+[node name="Symbol" parent="." index="9" unique_id=19304067 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_iinpg")]
+position = Vector2(-25.000004, 425)
+znak = "2"
+aktualni_kolo = NodePath("../Kola/Kolo3")
+uhel_na_kole_stupne = 90.0
+pocet_otacek = 2.0
+
+[node name="Symbol2" parent="." index="10" unique_id=63325099 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_iinpg")]
+position = Vector2(525, 275)
+poradi = 2
+aktualni_kolo = NodePath("../Kola/Kolo5")
+uhel_na_kole_stupne = 270.0
+
+[node name="Symbol3" parent="." index="11" unique_id=279647300 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_iinpg")]
+position = Vector2(250, 350)
+poradi = 3
+znak = "r"
+aktualni_kolo = NodePath("../Kola/Kolo1")
+uhel_na_kole_stupne = 90.0
+ve_stredu = true
+
+[node name="PocasiEfekt" parent="." index="12" unique_id=1171232689 instance=ExtResource("5_23gre")]
+typ = 0
+sklon_deste = 0.5
+barva_deste = Color(0, 0, 0, 0.54901963)

@@ -6,50 +6,54 @@
 [ext_resource type="PackedScene" uid="uid://2h0ukh8woi0e" path="res://Symbol.tscn" id="4_fwc4w"]
 
 [node name="Level" unique_id=152986091 instance=ExtResource("1_h71c6")]
-dalsi_level = "uid://bg21dyuwpkq0"
-cas_3_hvezdy = 15.0
-cas_2_hvezdy = 20.0
+
+[node name="SteampunkPozadi" parent="Parallax2D" parent_id_path=PackedInt32Array(330665490) index="0" unique_id=655152024]
+barva_pozadi = Color(0.66246974, 0.8534882, 0.56697977, 1)
+barva_plechu_okraj = Color(0.4627451, 0.7137255, 0.3764706, 1)
+barva_nytu = Color(0.23921569, 0.61960787, 0.36078432, 1)
 
 [node name="Kolo" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="0" unique_id=519081389 instance=ExtResource("2_e2wip")]
 position = Vector2(150, 300)
-barva_kovu = Color(0, 0, 0, 1)
+barva_kovu = Color(2.9109196e-07, 2.910916e-07, 2.9109154e-07, 1)
 
 [node name="Kolo2" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="1" unique_id=2060057006 instance=ExtResource("2_e2wip")]
 position = Vector2(350, 300)
-barva_kovu = Color(0, 0, 0, 1)
+barva_kovu = Color(2.9109196e-07, 2.910916e-07, 2.9109154e-07, 1)
 
 [node name="Kolo8" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="2" unique_id=564377275 instance=ExtResource("2_e2wip")]
 position = Vector2(150, 150)
 polomer = 50.0
-barva_kovu = Color(0, 0, 0, 1)
+barva_kovu = Color(2.9109196e-07, 2.910916e-07, 2.9109154e-07, 1)
 
 [node name="Kolo10" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="3" unique_id=88006924 instance=ExtResource("2_e2wip")]
 position = Vector2(350, 150)
 polomer = 50.0
-barva_kovu = Color(0, 0, 0, 1)
+barva_kovu = Color(2.9109196e-07, 2.910916e-07, 2.9109154e-07, 1)
 
 [node name="Kolo11" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="4" unique_id=443143265 instance=ExtResource("2_e2wip")]
 position = Vector2(500, 300)
 polomer = 50.0
-barva_kovu = Color(0, 0, 0, 1)
+barva_kovu = Color(2.9109196e-07, 2.910916e-07, 2.9109154e-07, 1)
 
 [node name="Kolo13" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="5" unique_id=809240543 instance=ExtResource("2_e2wip")]
 position = Vector2(350, 450)
 polomer = 50.0
-barva_kovu = Color(0, 0, 0, 1)
+barva_kovu = Color(2.9109196e-07, 2.910916e-07, 2.9109154e-07, 1)
 
 [node name="Kolo12" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="6" unique_id=2072579663 instance=ExtResource("2_e2wip")]
 position = Vector2(150, 450)
 polomer = 50.0
-barva_kovu = Color(0, 0, 0, 1)
+barva_kovu = Color(2.9109196e-07, 2.910916e-07, 2.9109154e-07, 1)
 
 [node name="Kolo9" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="7" unique_id=103614600 instance=ExtResource("2_e2wip")]
 position = Vector2(0, 300)
 polomer = 50.0
-barva_kovu = Color(0, 0, 0, 1)
+barva_kovu = Color(2.9109196e-07, 2.910916e-07, 2.9109154e-07, 1)
 
 [node name="Hrac" parent="." index="2" unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo")]
+position = Vector2(200, 450)
 aktualni_kolo = NodePath("../Kola/Kolo12")
+tolerance_otacky = 0.9
 
 [node name="Nepritel" parent="." index="5" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_xc3pu")]
 position = Vector2(0, 3)

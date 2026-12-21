@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://ca4tig730l2ej"]
+
+[ext_resource type="PackedScene" uid="uid://cviq0al8cwjse" path="res://BaseLevel.tscn" id="1_aic7c"]
+[ext_resource type="PackedScene" uid="uid://cemq5u1deiobw" path="res://Kolo.tscn" id="2_3eoey"]
+[ext_resource type="PackedScene" uid="uid://5grytuad1tgq" path="res://Nepritel.tscn" id="3_vgqo4"]
+[ext_resource type="PackedScene" uid="uid://2h0ukh8woi0e" path="res://Symbol.tscn" id="4_ngma2"]
+
+[node name="Level" unique_id=152986091 instance=ExtResource("1_aic7c")]
+cas_3_hvezdy = 10.0
+cas_2_hvezdy = 15.0
+
+[node name="Kolo" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="0" unique_id=519081389 instance=ExtResource("2_3eoey")]
+position = Vector2(250, 200)
+rychlost_otaceni = 5.0
+barva_kovu = Color(0, 0, 0, 1)
+
+[node name="Kolo3" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="1" unique_id=1834177423 instance=ExtResource("2_3eoey")]
+position = Vector2(250, 500)
+rychlost_otaceni = -4.0
+barva_kovu = Color(0, 0, 0, 1)
+
+[node name="Kolo2" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="2" unique_id=1428399629 instance=ExtResource("2_3eoey")]
+position = Vector2(250, 350)
+polomer = 50.0
+rychlost_otaceni = 3.0
+barva_kovu = Color(0, 0, 0, 1)
+
+[node name="Hrac" parent="." index="2" unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo")]
+aktualni_kolo = NodePath("../Kola/Kolo")
+
+[node name="Nepritel" parent="." index="5" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_vgqo4")]
+position = Vector2(0, 3)
+aktualni_kolo = NodePath("../Kola/Kolo2")
+rychlost_nasobic = 1.0
+
+[node name="Nepritel2" parent="." index="6" unique_id=1840565607 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_vgqo4")]
+position = Vector2(0, 3)
+aktualni_kolo = NodePath("../Kola/Kolo3")
+startovni_uhel_stupne = 45.0
+rychlost_nasobic = 1.5
+
+[node name="Symbol" parent="." index="7" unique_id=19304067 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_ngma2")]
+position = Vector2(250, 200)
+znak = "2"
+aktualni_kolo = NodePath("../Kola/Kolo")
+uhel_na_kole_stupne = 120.0
+ve_stredu = true
+pocet_otacek = 2.0
+
+[node name="Symbol2" parent="." index="8" unique_id=1324470668 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_ngma2")]
+position = Vector2(250, 350)
+poradi = 2
+aktualni_kolo = NodePath("../Kola/Kolo2")
+ve_stredu = true
+
+[node name="Symbol3" parent="." index="9" unique_id=1598219806 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_ngma2")]
+position = Vector2(250, 500)
+poradi = 3
+znak = "r"
+aktualni_kolo = NodePath("../Kola/Kolo3")
+uhel_na_kole_stupne = 30.0
+ve_stredu = true
+pocet_otacek = 2.0

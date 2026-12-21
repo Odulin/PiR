@@ -1,9 +1,10 @@
 extends Node
 
-# Definice kapitol a jejich levelů (snadno sem dopíšeš další)
+# Definice kapitol, jejich levelů a počtu hvězd nutných k odemčení z předchozí kapitoly
 var kapitoly := [
 	{
 		"nazev": "Kapitola 1: 2πr",
+		"potrebne_hvezdy": 0,
 		"levely": [
 			"res://Level1.tscn",
 			"res://Level2.tscn",
@@ -12,11 +13,17 @@ var kapitoly := [
 			"res://Level5.tscn",
 			"res://Level6.tscn",
 			"res://Level7.tscn",
+			"res://Level8.tscn",
+			"res://Level9.tscn",
+			"res://Level10.tscn",
 		]
 	},
 	{
 		"nazev": "Kapitola 2: πr²",
+		"potrebne_hvezdy": 20, # Hráč musí mít v Kapitole 1 alespoň 20 z 30 hvězd
 		"levely": [
+			"res://Level2_1.tscn",
+			"res://Level2_2.tscn",
 			# Sem pak doplníš cesty k levelům druhé kapitoly
 		]
 	}
@@ -28,7 +35,6 @@ var ziskane_hvezdy: Dictionary = {} # Klíč = bezpečný název scény, Hodnota
 func _ready() -> void:
 	nacti_postup()
 
-# Převede "res://Level1.tscn" na bezpečný klíč "res_Level1_tscn" bez dvojteček
 func _bezpecny_klic(cesta_levelu: String) -> String:
 	return cesta_levelu.replace("://", "_").replace("/", "_").replace(".", "_")
 
@@ -63,16 +69,27 @@ func ziskej_hvezdy_pro_level(cesta_levelu: String) -> int:
 	var klic := _bezpecny_klic(cesta_levelu)
 	return ziskane_hvezdy.get(klic, 0)
 
+# Spočítá, kolik hvězd hráč celkem nasbíral v celé kapitole
+func ziskej_hvezdy_v_kapitole(index_kapitoly: int) -> int:
+	if index_kapitoly < 0 or index_kapitoly >= kapitoly.size():
+		return 0
+	var soucet: int = 0
+	for cesta in kapitoly[index_kapitoly]["levely"]:
+		soucet += ziskej_hvezdy_pro_level(cesta)
+	return soucet
+
 func je_level_odemceny(index_kapitoly: int, index_levelu: int) -> bool:
-	# První level první kapitoly je vždy odemčený
-	if index_kapitoly == 0 and index_levelu == 0:
+	# 1. Kontrola, zda je odemčená samotná kapitola (podle počtu hvězd v předchozí kapitole)
+	if index_kapitoly > 0:
+		var pozadovane: int = kapitoly[index_kapitoly].get("potrebne_hvezdy", 0)
+		var nasbirane_v_predchozi: int = ziskej_hvezdy_v_kapitole(index_kapitoly - 1)
+		if nasbirane_v_predchozi < pozadovane:
+			return false
+			
+	# 2. První level v odemčené kapitole je rovnou přístupný
+	if index_levelu == 0:
 		return true
-	# Ostatní levely v kapitole se odemknou po získání alespoň 1 hvězdy v předchozím levelu
-	if index_levelu > 0:
-		var predchozi_cesta: String = kapitoly[index_kapitoly]["levely"][index_levelu - 1]
-		return ziskej_hvezdy_pro_level(predchozi_cesta) >= 1
-	# První level další kapitoly se odemkne po dohrání posledního levelu předchozí kapitoly
-	var predchozi_levely: Array = kapitoly[index_kapitoly - 1]["levely"]
-	if predchozi_levely.size() > 0:
-		return ziskej_hvezdy_pro_level(predchozi_levely.back()) >= 1
-	return false
+		
+	# 3. Další levely v rámci stejné kapitoly se odemknou po získání alespoň 1 hvězdy v předchozím levelu
+	var predchozi_cesta: String = kapitoly[index_kapitoly]["levely"][index_levelu - 1]
+	return ziskej_hvezdy_pro_level(predchozi_cesta) >= 1
