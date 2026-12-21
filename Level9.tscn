@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://2h0ukh8woi0e" path="res://Symbol.tscn" id="4_nyodn"]
 
 [node name="Level" unique_id=152986091 instance=ExtResource("1_agdkn")]
+dalsi_level = "uid://b1sls2al7elsg"
+cas_3_hvezdy = 15.0
+cas_2_hvezdy = 20.0
 
 [node name="SteampunkPozadi" parent="Parallax2D" parent_id_path=PackedInt32Array(330665490) index="0" unique_id=655152024]
 barva_pozadi = Color(0.6627451, 0.85490197, 0.5686275, 1)
@@ -15,6 +18,27 @@ barva_nytu = Color(0.23921569, 0.61960787, 0.36078432, 1)
 [node name="Kolo" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="0" unique_id=519081389 instance=ExtResource("2_du311")]
 position = Vector2(250, 200)
 polomer = 150.0
+rychlost_otaceni = 1.0
+barva_kovu = Color(0, 0, 0, 1)
+
+[node name="Kolo2" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="1" unique_id=1427113795 instance=ExtResource("2_du311")]
+position = Vector2(250, 400)
+rotation = 3.1415927
+polomer = 50.0
+rychlost_otaceni = -1.0
+barva_kovu = Color(0, 0, 0, 1)
+
+[node name="Kolo3" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="2" unique_id=1572992478 instance=ExtResource("2_du311")]
+position = Vector2(250, 500)
+rotation = 3.1415927
+polomer = 50.0
+rychlost_otaceni = 1.0
+barva_kovu = Color(0, 0, 0, 1)
+
+[node name="Kolo4" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="3" unique_id=1024046357 instance=ExtResource("2_du311")]
+position = Vector2(250, 600)
+rotation = 3.1415927
+polomer = 50.0
 rychlost_otaceni = 1.0
 barva_kovu = Color(0, 0, 0, 1)
 
@@ -33,7 +57,7 @@ rychlost_nasobic = 1.6
 position = Vector2(0, 3)
 aktualni_kolo = NodePath("../Kola/Kolo")
 startovni_uhel_stupne = 180.0
-rychlost_nasobic = 1.6
+rychlost_nasobic = 2.2
 
 [node name="Nepritel3" parent="." index="7" unique_id=81255637 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_hp5fk")]
 position = Vector2(0, 3)
@@ -47,9 +71,9 @@ startovni_uhel_stupne = 270.0
 rychlost_nasobic = 1.6
 
 [node name="Symbol" parent="." index="9" unique_id=19304067 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_nyodn")]
-position = Vector2(250, 350)
+position = Vector2(250, 550)
 znak = "2"
-aktualni_kolo = NodePath("../Kola/Kolo")
+aktualni_kolo = NodePath("../Kola/Kolo4")
 uhel_na_kole_stupne = 90.0
 pocet_otacek = 2.0
 

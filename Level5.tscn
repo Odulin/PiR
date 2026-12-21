@@ -47,6 +47,7 @@ polomer = 50.0
 barva_kovu = Color(0, 0, 0, 1)
 
 [node name="Hrac" parent="." index="2" unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo")]
+position = Vector2(325, 125)
 aktualni_kolo = NodePath("../Kola/Kolo3")
 
 [node name="Nepritel" parent="." index="5" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_ylkp8")]

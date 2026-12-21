@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://2h0ukh8woi0e" path="res://Symbol.tscn" id="5_6x3wt"]
 
 [node name="Level" unique_id=152986091 instance=ExtResource("1_8mrap")]
+dalsi_level = "uid://btbwppwugb6aw"
 
 [node name="Kolo" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="0" unique_id=519081389 instance=ExtResource("2_wwdpc")]
 position = Vector2(200, 400)

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://5grytuad1tgq" path="res://Nepritel.tscn" id="4_iydmo"]
 
 [node name="Level" unique_id=152986091 instance=ExtResource("1_hy82c")]
+dalsi_level = "uid://ca4tig730l2ej"
 cas_3_hvezdy = 19.0
 cas_2_hvezdy = 24.0
 

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bsbbji3a81m6b"]
+
+[ext_resource type="PackedScene" uid="uid://cviq0al8cwjse" path="res://BaseLevel.tscn" id="1_tiktk"]
+
+[node name="Level" unique_id=152986091 instance=ExtResource("1_tiktk")]

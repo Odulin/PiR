@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://0xe13cv5qkae" path="res://PocasiEfekt.tscn" id="5_23gre"]
 
 [node name="Level" unique_id=152986091 instance=ExtResource("1_rq7vo")]
+dalsi_level = "uid://bsbbji3a81m6b"
 cas_3_hvezdy = 10.0
 cas_2_hvezdy = 15.0
 
