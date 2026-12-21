@@ -20,7 +20,9 @@ position = Vector2(600, 400)
 barva_kovu = Color(0, 0, 0, 1)
 
 [node name="Hrac" parent="." index="2" unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo")]
+position = Vector2(400, 300)
 aktualni_kolo = NodePath("../Kola/Kolo2")
+startovni_uhel_stupne = 270.0
 
 [node name="Nepritel" parent="." index="4" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_nc7oo")]
 aktualni_kolo = NodePath("../Kola/Kolo")

@@ -7,6 +7,11 @@
 
 [node name="Level" unique_id=152986091 instance=ExtResource("1_agdkn")]
 
+[node name="SteampunkPozadi" parent="Parallax2D" parent_id_path=PackedInt32Array(330665490) index="0" unique_id=655152024]
+barva_pozadi = Color(0.6627451, 0.85490197, 0.5686275, 1)
+barva_plechu_okraj = Color(0.4627451, 0.7137255, 0.3764706, 1)
+barva_nytu = Color(0.23921569, 0.61960787, 0.36078432, 1)
+
 [node name="Kolo" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="0" unique_id=519081389 instance=ExtResource("2_du311")]
 position = Vector2(250, 200)
 polomer = 150.0
