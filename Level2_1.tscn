@@ -32,8 +32,8 @@ position = Vector2(350, 350)
 aktualni_kolo = NodePath("../Kola/Kolo1")
 
 [node name="PocasiEfekt" parent="." index="5" unique_id=1171232689 instance=ExtResource("3_y5l5g")]
-typ = 0
-intenzita = 0.5
+typ = 2
+intenzita = 0.9
 barva_deste = Color(0, 0, 0, 0.54901963)
 
 [node name="Nepritel" parent="." index="6" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_d8tao")]

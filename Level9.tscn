@@ -25,27 +25,27 @@ barva_kovu = Color(0, 0, 0, 1)
 position = Vector2(250, 400)
 rotation = 3.1415927
 polomer = 50.0
-rychlost_otaceni = -1.0
+rychlost_otaceni = -2.0
 barva_kovu = Color(0, 0, 0, 1)
 
 [node name="Kolo3" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="2" unique_id=1572992478 instance=ExtResource("2_du311")]
 position = Vector2(250, 500)
 rotation = 3.1415927
 polomer = 50.0
-rychlost_otaceni = 1.0
+rychlost_otaceni = -2.0
 barva_kovu = Color(0, 0, 0, 1)
 
 [node name="Kolo4" parent="Kola" parent_id_path=PackedInt32Array(1483047152) index="3" unique_id=1024046357 instance=ExtResource("2_du311")]
 position = Vector2(250, 600)
 rotation = 3.1415927
 polomer = 50.0
-rychlost_otaceni = 1.0
+rychlost_otaceni = -2.0
 barva_kovu = Color(0, 0, 0, 1)
 
 [node name="Hrac" parent="." index="2" unique_id=568463046 node_paths=PackedStringArray("aktualni_kolo")]
-position = Vector2(356.066, 306.066)
+position = Vector2(390.9539, 148.69698)
 aktualni_kolo = NodePath("../Kola/Kolo")
-startovni_uhel_stupne = 45.0
+startovni_uhel_stupne = -20.0
 
 [node name="Nepritel" parent="." index="5" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_hp5fk")]
 position = Vector2(0, 3)
@@ -56,8 +56,8 @@ rychlost_nasobic = 1.6
 [node name="Nepritel2" parent="." index="6" unique_id=1934067428 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_hp5fk")]
 position = Vector2(0, 3)
 aktualni_kolo = NodePath("../Kola/Kolo")
-startovni_uhel_stupne = 180.0
-rychlost_nasobic = 2.2
+startovni_uhel_stupne = 130.0
+rychlost_nasobic = 2.0
 
 [node name="Nepritel3" parent="." index="7" unique_id=81255637 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_hp5fk")]
 position = Vector2(0, 3)

@@ -1,33 +1,52 @@
+@tool
 extends Node2D
 
-@export var aktualni_kolo: Node2D
-@export var startovni_uhel_stupne: float = 0.0
+@export var aktualni_kolo: Node2D:
+	set(value):
+		aktualni_kolo = value
+		_aktualizuj_startovni_pozici()
+
+@export_range(-360.0, 360.0, 1.0) var startovni_uhel_stupne: float = 0.0:
+	set(value):
+		startovni_uhel_stupne = value
+		_aktualizuj_startovni_pozici()
+
 @export var rychlost_nasobic: float = -1.0
-@export var polomer: float = 15.6 # Zvětšeno o 20 % (z 13.0)
+@export var polomer: float = 15.6
 
 var uhel: float = 0.0
 var aura_uzel: Node2D
 var cas_pulzu: float = 0.0
 
 func _ready() -> void:
-	z_index = 5 # Nepřítel se vykreslí nad symboly a koly, ale pod hráčem
-	uhel = deg_to_rad(startovni_uhel_stupne)
+	z_index = 5
+	_aktualizuj_startovni_pozici()
+	queue_redraw()
+	
+	if Engine.is_editor_hint():
+		return
+		
 	add_to_group("nepratele")
 	
-	# Vytvoříme samostatný poduzel pro pulzující vnější auru (vykreslí se jen 1x!)
 	aura_uzel = AuraJiskry.new()
 	aura_uzel.polomer_aury = polomer * 1.6
 	aura_uzel.show_behind_parent = true
 	add_child(aura_uzel)
-	
-	# Jádro jiskry vykreslíme také jen jednou při startu
-	queue_redraw()
+
+func _aktualizuj_startovni_pozici() -> void:
+	uhel = deg_to_rad(startovni_uhel_stupne)
+	if aktualni_kolo != null:
+		global_position = aktualni_kolo.global_position + Vector2.RIGHT.rotated(uhel) * aktualni_kolo.polomer
 
 func _process(delta: float) -> void:
-	# Pulzování pouze přes GPU škálování (nulová zátěž CPU, žádné queue_redraw)
+	if Engine.is_editor_hint():
+		_aktualizuj_startovni_pozici()
+		return
+		
 	cas_pulzu += delta * 15.0
 	var pulz: float = 1.0 + sin(cas_pulzu) * 0.25
-	aura_uzel.scale = Vector2(pulz, pulz)
+	if aura_uzel != null:
+		aura_uzel.scale = Vector2(pulz, pulz)
 	
 	if aktualni_kolo == null:
 		return
@@ -35,11 +54,9 @@ func _process(delta: float) -> void:
 	global_position = aktualni_kolo.global_position + Vector2.RIGHT.rotated(uhel) * aktualni_kolo.polomer
 
 func _draw() -> void:
-	# Pevné jádro elektrické jiskry (vykreslí se jen jednou v _ready)
 	draw_circle(Vector2.ZERO, polomer, Color(1.0, 0.35, 0.0))
 	draw_circle(Vector2.ZERO, polomer * 0.5, Color(1.0, 0.9, 0.5))
 
-# Pomocná třída pro vnější auru, kterou lze nezávisle škálovat
 class AuraJiskry extends Node2D:
 	var polomer_aury: float = 25.0
 	

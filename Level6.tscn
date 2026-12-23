@@ -56,22 +56,28 @@ position = Vector2(200, 450)
 aktualni_kolo = NodePath("../Kola/Kolo12")
 
 [node name="Nepritel" parent="." index="5" unique_id=1316579740 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_xc3pu")]
-position = Vector2(0, 3)
+z_index = 5
+position = Vector2(50, 300)
 aktualni_kolo = NodePath("../Kola/Kolo9")
 rychlost_nasobic = 2.5
 
 [node name="Nepritel2" parent="." index="6" unique_id=1096057779 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_xc3pu")]
-position = Vector2(0, -1)
+z_index = 5
+position = Vector2(150, 200)
 aktualni_kolo = NodePath("../Kola/Kolo8")
 startovni_uhel_stupne = 90.0
 rychlost_nasobic = 2.0
 
 [node name="Nepritel3" parent="." index="7" unique_id=1128715894 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_xc3pu")]
+z_index = 5
+position = Vector2(325, 193.30127)
 aktualni_kolo = NodePath("../Kola/Kolo10")
 startovni_uhel_stupne = 120.0
 rychlost_nasobic = 2.0
 
 [node name="Nepritel4" parent="." index="8" unique_id=1419501232 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("3_xc3pu")]
+z_index = 5
+position = Vector2(550, 300)
 aktualni_kolo = NodePath("../Kola/Kolo11")
 rychlost_nasobic = 2.5
 

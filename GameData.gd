@@ -24,6 +24,9 @@ var kapitoly := [
 		"levely": [
 			"res://Level2_1.tscn",
 			"res://Level2_2.tscn",
+			"res://Level2_3.tscn",
+			"res://Level2_4.tscn",
+			"res://Level2_5.tscn",
 			# Sem pak doplníš cesty k levelům druhé kapitoly
 		]
 	}

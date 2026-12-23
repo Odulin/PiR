@@ -3,6 +3,7 @@ extends Node2D
 @export_file("*.tscn") var dalsi_level: String = ""
 @export var cas_3_hvezdy: float = 12.0 # Limit v sekundách pro 3 hvězdy
 @export var cas_2_hvezdy: float = 22.0 # Limit v sekundách pro 2 hvězdy
+@export var delka_kroku_odpoctu: float = 0.65 # Délka jedné číslice (3, 2, 1) v sekundách
 
 @onready var hrac: Node2D = $Hrac
 @onready var vzorec_label: RichTextLabel = $CanvasLayer/VzorecLabel
@@ -14,7 +15,9 @@ var seznam_symbolu: Array[Node2D] = []
 var sebrano_pocet: int = 0
 var hrac_mrtvy: bool = false
 var level_dokoncen: bool = false
+var probiha_odpocet: bool = true
 var uplynuly_cas: float = 0.0
+
 var btn_zpomalit: BaseButton
 var btn_zrychlit: BaseButton
 
@@ -24,6 +27,13 @@ func _ready() -> void:
 		
 	btn_zpomalit = find_child("BtnZpomalit") as BaseButton
 	btn_zrychlit = find_child("BtnZrychlit") as BaseButton
+		# Propojí všechna tlačítka pro restart levelu (jak v HUDu, tak v PanelVyhra)
+	for nazev_tlacitka in ["BtnZnovu", "BtnZnovuHUD"]:
+		var tlacitko := find_child(nazev_tlacitka) as BaseButton
+		if tlacitko != null:
+			tlacitko.pressed.connect(func(): get_tree().reload_current_scene())
+
+	var btn_dalsi := find_child("BtnDalsi") as BaseButton
 	
 	if btn_zpomalit != null:
 		btn_zpomalit.button_down.connect(_aktualizuj_rychlost)
@@ -31,34 +41,7 @@ func _ready() -> void:
 	if btn_zrychlit != null:
 		btn_zrychlit.button_down.connect(_aktualizuj_rychlost)
 		btn_zrychlit.button_up.connect(_aktualizuj_rychlost)
-		
-	var btn_znovu := find_child("BtnZnovu") as BaseButton
-	var btn_dalsi := find_child("BtnDalsi") as BaseButton
-	
-	# Spolehlivé přepínání rychlosti i při rychlém přehmátnutí mezi tlačítky
-	if btn_zpomalit != null and btn_zrychlit != null:
-		var aktualizuj_rychlost := func() -> void:
-			if btn_zpomalit.button_pressed and not btn_zrychlit.button_pressed:
-				hrac.modifikator_rychlosti = 0.25
-			elif btn_zrychlit.button_pressed and not btn_zpomalit.button_pressed:
-				hrac.modifikator_rychlosti = 2.2
-			else:
-				hrac.modifikator_rychlosti = 1.0
-				
-		btn_zpomalit.button_down.connect(aktualizuj_rychlost)
-		btn_zpomalit.button_up.connect(aktualizuj_rychlost)
-		btn_zrychlit.button_down.connect(aktualizuj_rychlost)
-		btn_zrychlit.button_up.connect(aktualizuj_rychlost)
-	else:
-		if btn_zpomalit != null:
-			btn_zpomalit.button_down.connect(func(): hrac.modifikator_rychlosti = 0.25)
-			btn_zpomalit.button_up.connect(func(): hrac.modifikator_rychlosti = 1.0)
-		if btn_zrychlit != null:
-			btn_zrychlit.button_down.connect(func(): hrac.modifikator_rychlosti = 2.2)
-			btn_zrychlit.button_up.connect(func(): hrac.modifikator_rychlosti = 1.0)
 			
-	if btn_znovu != null:
-		btn_znovu.pressed.connect(func(): get_tree().reload_current_scene())
 	if btn_dalsi != null:
 		btn_dalsi.pressed.connect(_on_btn_dalsi_pressed)
 		
@@ -80,11 +63,73 @@ func _ready() -> void:
 	seznam_symbolu.sort_custom(func(a, b): return a.poradi < b.poradi)
 	
 	aktualizuj_text_vzorce()
+	if cas_label != null:
+		cas_label.text = "0.0 s"
+		
+	# Spustíme úvodní odpočet 3... 2... 1
+	_spust_odpocet()
+
+func _spust_odpocet() -> void:
+	probiha_odpocet = true
+	hrac.set_process(false)
+	_nastav_pohyb_nepratel(false)
+	_nastav_pohyb_kol(false)
+	
+	# Vytvoříme centrovaný popisek pro odpočet přímo v CanvasLayer
+	var odpocet_label := Label.new()
+	odpocet_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	odpocet_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	odpocet_label.set_anchors_preset(Control.PRESET_CENTER)
+	odpocet_label.custom_minimum_size = Vector2(200, 200)
+	odpocet_label.position = Vector2(-100, -100)
+	odpocet_label.pivot_offset = Vector2(100, 100)
+	odpocet_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	odpocet_label.add_theme_font_size_override("font_size", 110)
+	odpocet_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.2))
+	odpocet_label.add_theme_color_override("font_outline_color", Color(0.12, 0.09, 0.05))
+	odpocet_label.add_theme_constant_override("outline_size", 12)
+	
+	$CanvasLayer.add_child(odpocet_label)
+	
+	for cislo in ["3", "2", "1"]:
+		if not is_inside_tree():
+			return
+		odpocet_label.text = cislo
+		odpocet_label.scale = Vector2(1.4, 1.4)
+		odpocet_label.modulate.a = 1.0
+		AudioManager.prehraj_klik()
+		
+		var tween := create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(odpocet_label, "scale", Vector2(0.85, 0.85), delka_kroku_odpoctu * 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(odpocet_label, "modulate:a", 0.25, delka_kroku_odpoctu * 0.9)
+		await tween.finished
+		
+	if is_instance_valid(odpocet_label):
+		odpocet_label.queue_free()
+		
+	probiha_odpocet = false
+	hrac.set_process(true)
+	_nastav_pohyb_nepratel(true)
+	_nastav_pohyb_kol(true)
+	_aktualizuj_rychlost()
+
+func _nastav_pohyb_nepratel(aktivni: bool) -> void:
+	for nepritel in get_tree().get_nodes_in_group("nepratele"):
+		if is_instance_valid(nepritel):
+			nepritel.set_process(aktivni)
+
+func _nastav_pohyb_kol(aktivni: bool) -> void:
+	var kola_kontejner := get_node_or_null("Kola")
+	if kola_kontejner != null:
+		for kolo in kola_kontejner.get_children():
+			if is_instance_valid(kolo):
+				kolo.set_process(aktivni)
 
 func _aktualizuj_rychlost() -> void:
 	if hrac == null:
 		return
-		
 	var zpomaluje := (btn_zpomalit != null and btn_zpomalit.button_pressed) \
 		or Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A)
 	var zrychluje := (btn_zrychlit != null and btn_zrychlit.button_pressed) \
@@ -98,20 +143,17 @@ func _aktualizuj_rychlost() -> void:
 		hrac.modifikator_rychlosti = 1.0
 
 func _process(delta: float) -> void:
-	if not hrac_mrtvy and not level_dokoncen:
+	if not hrac_mrtvy and not level_dokoncen and not probiha_odpocet:
 		uplynuly_cas += delta
 		if cas_label != null:
 			cas_label.text = "%.1f s" % uplynuly_cas
 
 func _unhandled_input(event: InputEvent) -> void:
-	if hrac_mrtvy or level_dokoncen:
+	if hrac_mrtvy or level_dokoncen or probiha_odpocet:
 		return
 		
-	# Dotyk na mobilu
 	if event is InputEventScreenTouch and event.pressed:
 		hrac.zkus_preskocit()
-		
-	# Ovládání na klávesnici při testování na PC
 	elif event is InputEventKey and not event.echo:
 		if event.pressed and (event.keycode == KEY_SPACE or event.keycode == KEY_UP or event.keycode == KEY_W):
 			hrac.zkus_preskocit()

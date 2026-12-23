@@ -75,7 +75,6 @@ polomer = 20.0
 
 [node name="Symbol" parent="." index="9" unique_id=19304067 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_iinpg")]
 position = Vector2(-25.000004, 425)
-znak = "2"
 aktualni_kolo = NodePath("../Kola/Kolo3")
 uhel_na_kole_stupne = 90.0
 pocet_otacek = 2.0
@@ -83,13 +82,14 @@ pocet_otacek = 2.0
 [node name="Symbol2" parent="." index="10" unique_id=63325099 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_iinpg")]
 position = Vector2(525, 275)
 poradi = 2
+znak = "r"
 aktualni_kolo = NodePath("../Kola/Kolo5")
 uhel_na_kole_stupne = 270.0
 
 [node name="Symbol3" parent="." index="11" unique_id=279647300 node_paths=PackedStringArray("aktualni_kolo") instance=ExtResource("4_iinpg")]
 position = Vector2(250, 350)
 poradi = 3
-znak = "r"
+znak = "²"
 aktualni_kolo = NodePath("../Kola/Kolo1")
 uhel_na_kole_stupne = 90.0
 ve_stredu = true

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cemq5u1deiobw" path="res://Kolo.tscn" id="2_x2ps0"]
 [ext_resource type="StyleBox" uid="uid://o4i7knjn16m2" path="res://BtnStyle1.tres" id="2_x6lt7"]
 [ext_resource type="StyleBox" uid="uid://b0fvq1ap6tk6s" path="res://BtnStyle2.tres" id="4_rlxw3"]
+[ext_resource type="Script" uid="uid://bqnx5d24p3e2t" path="res://steampunk_pozadi.gd" id="5_5kukc"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_x6lt7"]
 font_size = 70
@@ -22,8 +23,19 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b07fi")
 
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=661753368]
+scroll_scale = Vector2(0.35, 0.35)
+
+[node name="SteampunkPozadi" type="Node2D" parent="Parallax2D" unique_id=177158282]
+script = ExtResource("5_5kukc")
+barva_pozadi = Color(0.49403638, 0.49403638, 0.49403638, 1)
+barva_plechu_okraj = Color(0.1912106, 0.19121063, 0.19121063, 1)
+barva_nytu = Color(0.069306806, 0.0693068, 0.0693068, 1)
+
 [node name="Kolo" parent="." unique_id=519081389 instance=ExtResource("2_x2ps0")]
-position = Vector2(270, 250)
+position = Vector2(425, 100)
+polomer = 75.0
+barva_kovu = Color(4.862703e-07, 2.5312536e-07, 2.9274158e-08, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=161204067]
 layout_mode = 1
@@ -58,6 +70,7 @@ text = "<"
 
 [node name="KapitolaLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1545613206]
 layout_mode = 2
+theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 26
 text = "Kapitola 1: 2πr"
 
